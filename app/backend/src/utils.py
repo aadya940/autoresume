@@ -10,7 +10,14 @@ def clear_pdf():
     files = glob.glob("assets/*")
     for file_path in files:
         # Preserve template preference file and custom template
-        if "template_preference.txt" in file_path or "custom_template.tex" in file_path:
+        if any(
+            keep in file_path
+            for keep in (
+                "template_preference.txt",
+                "custom_template.tex",
+                "background_information.txt",
+            )
+        ):
             continue
 
         try:
@@ -36,9 +43,7 @@ def _extract_relevant_info(link, task=None):
 
 
 def initialise_pdf():
-    if (
-        len(os.listdir("assets")) <= 2
-    ):  # Allow for template_preference.txt, custom_template.tex
+    if not os.path.exists("assets/user_file.tex"):
         content = basic_template
 
         # Check for template preference

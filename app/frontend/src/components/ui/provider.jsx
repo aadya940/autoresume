@@ -6,7 +6,7 @@ import { ColorModeProvider } from './color-mode'
 export function Provider(props) {
   return (
     <ChakraProvider value={defaultSystem}>
-      <ColorModeProvider {...props} />
+      <ColorModeProvider forcedTheme="light" defaultTheme="light" enableSystem={false} {...props} />
     </ChakraProvider>
   )
 }
