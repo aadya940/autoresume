@@ -113,7 +113,27 @@ function PdfViewer({ endpoint = 'http://localhost:8000/api/serve_pdf?file_type=p
   }
 
   return (
-    <Box display="flex" justifyContent="center" width="100%" height="100%">
+    <Box position="relative" display="flex" justifyContent="center" width="100%" height="100%">
+      {!isPdfReady && (
+        <Box
+          position="absolute"
+          top={2}
+          right={3}
+          zIndex={1}
+          display="flex"
+          alignItems="center"
+          gap={2}
+          bg="blackAlpha.700"
+          color="white"
+          fontSize="xs"
+          px={3}
+          py={1}
+          borderRadius="full"
+          role="status"
+        >
+          <Spinner size="xs" /> Updating…
+        </Box>
+      )}
       <Box
         overflow="auto"
         width="100%"

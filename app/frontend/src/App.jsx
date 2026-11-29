@@ -169,23 +169,24 @@ function App() {
         px={6}
         py={3}
       >
-        <HStack spacing={3} maxW="1400px" mx="auto" align="center">
+        <HStack gap={3} maxW="1400px" mx="auto" align="center">
           {/* Links Input */}
-          <HStack spacing={2} flex="1">
+          <HStack gap={2} flex="1">
             <Input
               placeholder="Paste links (LinkedIn, GitHub, portfolio...)"
               value={linkInput}
               onChange={e => setLinkInput(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && addLink()}
+              onKeyDown={(e) => e.key === 'Enter' && addLink()}
               size="sm"
               bg="white"
             />
             <Button
               onClick={addLink}
-              isDisabled={!linkInput.trim()}
-              colorScheme="blue"
+              disabled={!linkInput.trim()}
+              colorPalette="blue"
               size="sm"
               px={4}
+              aria-label="Add link"
             >
               +
             </Button>
@@ -193,9 +194,15 @@ function App() {
 
           {/* AI Suggestions */}
           <Textarea
-            placeholder="AI suggestions..."
+            placeholder="AI suggestions… (Ctrl/⌘+Enter to build)"
             value={aiSuggestion}
             onChange={(e) => setAiSuggestion(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !isGenerating) {
+                e.preventDefault();
+                handleGenerateResume();
+              }
+            }}
             size="sm"
             resize="none"
             rows={1}
@@ -204,19 +211,19 @@ function App() {
           />
 
           {/* Action Buttons */}
-          <HStack spacing={2}>
+          <HStack gap={2}>
             <Button
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={handleGenerateResume}
-              isLoading={isGenerating}
-              loadingText="Generating..."
+              loading={isGenerating}
+              loadingText="Starting…"
               size="sm"
             >
               Build ✨
             </Button>
             <Button
               variant="outline"
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={handleDownloadPDF}
               size="sm"
             >
@@ -224,7 +231,7 @@ function App() {
             </Button>
             <Button
               variant="outline"
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={handleDownloadTeX}
               size="sm"
             >
@@ -236,7 +243,7 @@ function App() {
         {/* Display added links */}
         {links.length > 0 && (
           <Box mt={2} maxW="1400px" mx="auto">
-            <HStack spacing={2} flexWrap="wrap">
+            <HStack gap={2} flexWrap="wrap">
               {links.map((link, index) => (
                 <Box
                   key={index}
@@ -257,7 +264,8 @@ function App() {
                   <Button
                     size="xs"
                     variant="ghost"
-                    colorScheme="red"
+                    colorPalette="red"
+                    aria-label={`Remove ${link}`}
                     onClick={() => removeLink(index)}
                     px={1}
                     minW="auto"
