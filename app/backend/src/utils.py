@@ -1,6 +1,7 @@
 import os
 import glob
 import asyncio
+import subprocess
 
 from templates_data import templates, basic_template
 
@@ -25,10 +26,7 @@ def clear_link_cache():
 
 # Extract job description in new process to avoid event loop issues
 def _extract_relevant_info(link, task=None):
-    if task is not None:
-        mode = "job_desc"
-    else:
-        mode = task
+    mode = task  # None -> generic extraction, "job_desc" -> job posting
 
     from ai.crawl import InfoExtractor
 
@@ -62,7 +60,21 @@ def initialise_pdf():
             f.write(content)
 
         # Compile LaTeX and put all output in assets/
-        os.system("pdflatex -output-directory=assets assets/user_file.tex")
+        try:
+            subprocess.run(
+                [
+                    "pdflatex",
+                    "-interaction=nonstopmode",
+                    "-output-directory=assets",
+                    "assets/user_file.tex",
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=120,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired) as e:
+            print(f"Error compiling initial PDF: {e}")
 
         # No need to move or remove files since everything is in assets/
         # Remove aux and log files:
