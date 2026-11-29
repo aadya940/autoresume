@@ -75,7 +75,7 @@ export default function HeaderBar({ onBack, isPdfMode }) {
           <Spacer />
 
           <Button
-            colorPalette="purple"
+            colorPalette="blue"
             mr={3}
             onClick={() => navigate('/jobs')}
             size="sm"
