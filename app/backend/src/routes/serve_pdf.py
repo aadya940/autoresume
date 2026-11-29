@@ -46,7 +46,7 @@ async def serve_pdf(
     file_path = os.path.join(assets_dir, filename)
 
     if not os.path.exists(file_path):
-        return {"error": "File not found"}
+        return JSONResponse(content={"error": "File not found"}, status_code=404)
 
     if file_type == "pdf" or download:
         return FileResponse(

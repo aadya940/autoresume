@@ -18,6 +18,8 @@ cd autoresume
 docker compose up --build
 ```
 
+Optionally copy `app/backend/src/.env.example` to `app/backend/src/.env` to preconfigure your key. Set `CORS_ORIGINS` (comma-separated) if the frontend runs on another origin.
+
 Open [http://localhost:5173](http://localhost:5173) and enter your Gemini API key in the settings icon.
 
 ## Key Features

@@ -44,6 +44,8 @@ class InfoExtractor:
             _instruction = SCRAPER_LLM_INSTRUCTION_GENERIC
         elif mode == "job_desc":
             _instruction = SCRAPER_LLM_INSTRUCTION_JOB
+        else:
+            raise ValueError(f"Unknown extraction mode: {mode!r}")
 
         self.crawler_config = CrawlerRunConfig(
             cache_mode=CacheMode.DISABLED,

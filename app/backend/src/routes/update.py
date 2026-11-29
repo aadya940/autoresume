@@ -45,7 +45,7 @@ async def update_resume(payload: LinkRequest):
             curr_links = []
 
         links_in_request = payload.links
-        links = list(set(links_in_request) - set(curr_links))
+        links = list(dict.fromkeys(l for l in links_in_request if l not in set(curr_links)))
         feedback = payload.feedback
         job_link = payload.joblink
         _tex_content = payload.tex_content

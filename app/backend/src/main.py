@@ -30,8 +30,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
+# Comma-separated list via CORS_ORIGINS; defaults to the local dev frontend.
 origins = [
-    "*",
+    o.strip()
+    for o in os.getenv(
+        "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if o.strip()
 ]
 
 app.add_middleware(

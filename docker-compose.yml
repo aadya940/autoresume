@@ -10,7 +10,8 @@ services:
         - ./app/backend:/app
       command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
       env_file:
-        - ./app/backend/src/.env
+        - path: ./app/backend/src/.env
+          required: false
 
   frontend:
     build:

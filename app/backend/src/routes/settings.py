@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 import os
 from dotenv import set_key
@@ -13,14 +13,17 @@ class SettingsRequest(BaseModel):
 
 @save_settings_router.post("/api/save-settings")
 async def save_settings(settings: SettingsRequest):
-    google_api_key = settings.google_api_key
+    google_api_key = settings.google_api_key.strip()
+    if not google_api_key:
+        raise HTTPException(status_code=422, detail="google_api_key must not be empty")
     email = settings.email
 
     # Save to environment variable
     os.environ["GOOGLE_API_KEY"] = google_api_key
 
     # Save to .env file
-    set_key(".env", "GOOGLE_API_KEY", google_api_key)
+    env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
+    set_key(env_path, "GOOGLE_API_KEY", google_api_key)
 
     # Handle email
     await configure_email(email)
