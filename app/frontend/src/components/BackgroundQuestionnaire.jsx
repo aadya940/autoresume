@@ -551,7 +551,18 @@ export default function BackgroundQuestionnaire() {
                         {/* Submit Button */}
                         <Box textAlign="center" pb={8}>
                             <Button
-                                colorScheme="blue"
+                                variant="ghost"
+                                size="lg"
+                                mr={3}
+                                onClick={() => {
+                                    try { localStorage.setItem('questionnaire_skipped', '1'); } catch { /* ignore */ }
+                                    navigate('/');
+                                }}
+                            >
+                                Skip for now
+                            </Button>
+                            <Button
+                                colorPalette="blue"
                                 size="lg"
                                 onClick={handleSubmit}
                                 loading={isSubmitting}

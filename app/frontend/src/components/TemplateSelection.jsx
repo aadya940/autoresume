@@ -16,7 +16,7 @@ const TemplateSelection = () => {
                 const response = await fetch('http://localhost:8000/api/background-questionnaire/status');
                 if (response.ok) {
                     const data = await response.json();
-                    if (!data.completed) {
+                    if (!data.completed && !localStorage.getItem('questionnaire_skipped')) {
                         // Redirect to questionnaire page if not completed
                         navigate('/questionnaire');
                     }

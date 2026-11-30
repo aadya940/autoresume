@@ -14,6 +14,9 @@ export default function HeaderBar({ onBack, isPdfMode }) {
   };
 
   const handleDeleteClick = async () => {
+    if (!window.confirm('Clear your resume and start over? This cannot be undone.')) {
+      return;
+    }
     try {
       const response = await fetch('http://localhost:8000/api/clear-resume', {
         method: 'POST',
@@ -60,7 +63,7 @@ export default function HeaderBar({ onBack, isPdfMode }) {
         <Flex align="center">
           <Button
             variant="outline"
-            colorScheme="blue"
+            colorPalette="blue"
             mr={4}
             onClick={() => navigate('/')}
             size="sm"
@@ -72,7 +75,7 @@ export default function HeaderBar({ onBack, isPdfMode }) {
           <Spacer />
 
           <Button
-            colorScheme="purple"
+            colorPalette="blue"
             mr={3}
             onClick={() => navigate('/jobs')}
             size="sm"
@@ -82,19 +85,21 @@ export default function HeaderBar({ onBack, isPdfMode }) {
 
           <Button
             variant="ghost"
-            colorScheme="gray"
+            colorPalette="gray"
             mr={3}
             onClick={handleDeleteClick}
             aria-label="Clear Resume"
+            title="Clear resume"
           >
             <Icon as={FaTrash} boxSize={5} />
           </Button>
 
           <Button
             variant="ghost"
-            colorScheme="gray"
+            colorPalette="gray"
             onClick={handleLoginClick}
             aria-label="Settings"
+            title="Settings"
           >
             <Icon as={FaCog} boxSize={5} />
           </Button>
